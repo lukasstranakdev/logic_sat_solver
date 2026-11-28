@@ -28,4 +28,11 @@ for board in [b, w]:
     for subset in combinations(board, N-k+1):
         cnf.append(subset)
 
+with open("clauses.cnf", "w") as f:
+    f.write(f"p cnf {2*N} {len(cnf)}\n")
+    for clause in cnf:
+        for literal in clause:
+            f.write(f"{literal} ")
+        f.write("0\n")
+
 print(cnf)
