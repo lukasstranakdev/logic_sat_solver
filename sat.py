@@ -1,16 +1,24 @@
 import sys
+import argparse
 from itertools import combinations
 
-n = int(sys.argv[1])
-k = int(sys.argv[2])
+parser = argparse.ArgumentParser()
+parser.add_argument("n", type=int)
+parser.add_argument("k", type=int)
+parser.add_argument("--dimacs", action="store_true")
+args = parser.parse_args()
 
-N = n*n #squares on the board
+n = args.n
+k = args.k
+dimacs = args.dimacs
+
+
+N = n*n                             #squares on the board
 
 b = [i for i in range(1,N+1)]       #black nxn board
 w = [i for i in range(N+1,2*N+1)]   #white nxn board
 
-cnf = []    #clause list
-
+cnf = []                            #clause list
 
 #same row OR same column OR same diagonal (or same square)
 for i in range(N):
@@ -28,6 +36,8 @@ for board in [b, w]:
     for subset in combinations(board, N-k+1):
         cnf.append(subset)
 
+
+#write cnf file for glucose
 with open("clauses.cnf", "w") as f:
     f.write(f"p cnf {2*N} {len(cnf)}\n")
     for clause in cnf:
@@ -35,4 +45,7 @@ with open("clauses.cnf", "w") as f:
             f.write(f"{literal} ")
         f.write("0\n")
 
-print(cnf)
+#prints cnf in dimacs format
+if dimacs:
+    with open("clauses.cnf", "r") as f:
+        print(f.read())
