@@ -34,24 +34,12 @@ for i in range(N):
         if row1 == row2 or col1 == col2 or abs(col1-col2) == abs(row1-row2):
             base_cnf.append((-b[i], -w[j]))
 
-#prints human-readable chess board
-def print_board(model):
-    global n, N
-    for i in range(n):
-        for j in range(n):
-            idx = i*n + j
-            if model[idx] > 0: print("B", end="")
-            elif model[N+idx] > 0: print("W", end="")
-            else: print("_", end="")
-        print()
-
 def solve_k(k):
     cnf = base_cnf.copy()
     #at least k queens (for each color)
     for board in [b, w]:
         for subset in combinations(board, N-k+1):
             cnf.append(subset)
-
 
     #write cnf file for glucose
     with open("clauses.cnf", "w") as f:
@@ -79,6 +67,17 @@ def solve_k(k):
     dimacs_model = sat.stdout.splitlines()[-1]
     model = [int(i) for i in dimacs_model[2:-2].split(" ")]
     return model
+
+#prints human-readable chess board
+def print_board(model):
+    global n, N
+    for i in range(n):
+        for j in range(n):
+            idx = i*n + j
+            if model[idx] > 0: print("B", end="")
+            elif model[N+idx] > 0: print("W", end="")
+            else: print("_", end="")
+        print()
 
 #if k is given as a parameter
 if args.k is not None:
