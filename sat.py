@@ -7,12 +7,13 @@ parser = argparse.ArgumentParser()
 parser.add_argument("n", type=int)
 parser.add_argument("k", type=int)
 parser.add_argument("--dimacs", action="store_true")
+parser.add_argument("--verbose", action="store_true")
 args = parser.parse_args()
 
 n = args.n
 k = args.k
 dimacs = args.dimacs
-
+verbose = int(args.verbose)
 
 N = n*n                             #squares on the board
 
@@ -51,7 +52,7 @@ if dimacs:
     with open("clauses.cnf", "r") as f:
         print(f.read())
 
-
+#prints human-readable chess board
 def print_board(model):
     global n, N
     for i in range(n):
@@ -64,14 +65,20 @@ def print_board(model):
             
         
 #run glucose folder on the file
-sat = subprocess.run("./glucose -model clauses.cnf", shell=True, capture_output=True, text=True)
+sat = subprocess.run(f"./glucose -model -verb={verbose} clauses.cnf", shell=True, capture_output=True, text=True)
 
+#print statistics
+if args.verbose: print(sat.stdout)
+
+#on SAT
 if sat.returncode == 10: 
     dimacs_model = sat.stdout.splitlines()[-1]
     model = [int(i) for i in dimacs_model[2:-2].split(" ")]
     print_board(model)
     print("\nSAT")
 
+#on UNSAT
 elif sat.returncode == 20: print("\nUNSAT")
 
+#on SAT/UNSAT fail
 else: print("\nERROR")
