@@ -51,5 +51,27 @@ if dimacs:
     with open("clauses.cnf", "r") as f:
         print(f.read())
 
+
+def print_board(model):
+    global n, N
+    for i in range(n):
+        for j in range(n):
+            idx = i*n + j
+            if model[idx] > 0: print("B", end="")
+            elif model[N+idx] > 0: print("W", end="")
+            else: print("_", end="")
+        print()
+            
+        
 #run glucose folder on the file
-sat = subprocess.run("./glucose -model clauses.cnf", shell=True)
+sat = subprocess.run("./glucose -model clauses.cnf", shell=True, capture_output=True, text=True)
+
+if sat.returncode == 10: 
+    dimacs_model = sat.stdout.splitlines()[-1]
+    model = [int(i) for i in dimacs_model[2:-2].split(" ")]
+    print_board(model)
+    print("\nSAT")
+
+elif sat.returncode == 20: print("\nUNSAT")
+
+else: print("\nERROR")
