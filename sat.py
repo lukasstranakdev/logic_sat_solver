@@ -1,6 +1,7 @@
 import sys
 import argparse
 from itertools import combinations
+import subprocess
 
 parser = argparse.ArgumentParser()
 parser.add_argument("n", type=int)
@@ -49,3 +50,6 @@ with open("clauses.cnf", "w") as f:
 if dimacs:
     with open("clauses.cnf", "r") as f:
         print(f.read())
+
+#run glucose folder on the file
+sat = subprocess.run("./glucose -model clauses.cnf", shell=True)
