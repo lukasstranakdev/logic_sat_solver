@@ -17,6 +17,9 @@ verbose = int(args.verbose)
 
 N = n*n                             #squares on the board
 
+if n < 1 or not 0 <= k <= N:
+    sys.exit("ERROR: Invalid arguments.")
+
 b = [i for i in range(1,N+1)]       #black nxn board
 w = [i for i in range(N+1,2*N+1)]   #white nxn board
 
