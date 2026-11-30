@@ -56,7 +56,7 @@ def solve_k(k):
             print(f.read())
 
     #run glucose folder on the file
-    sat = subprocess.run(f'"{args.glucose}"" -model -verb={int(args.verbose)} clauses.cnf', shell=True, capture_output=True, text=True)
+    sat = subprocess.run(f'"{args.glucose}" -model -verb={int(args.verbose)} clauses.cnf', shell=True, capture_output=True, text=True)
 
     #print statistics
     if args.verbose: print(sat.stdout)
