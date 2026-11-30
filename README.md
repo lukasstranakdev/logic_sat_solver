@@ -10,24 +10,25 @@ On a chess board (with side length n), we need to find if there is a possible pl
 |---|---|
 | `<n>` | side length of the board |
 | `<k>` | number of queens of each colour |
-| `--board` | print the "chess-board" with the solution |
+| `--no-board` | do not print the "chess-board" with the solution |
 | `--dimacs` | print the CNF in DIMACS format |
 | `--verbose` | print the solver statistics |
 | `--glucose` | add path to glucose solver binary |
 - only the n parameter is required
-- please use the --board flag for human-readable output
+  
+- glucose path defaults to ./glucose unless specified otherwise
 
 - $n \ge 1$
 - $0 \le k \le n^2$
 
 ## Usage
-```python3 sat.py <n> [k] [--board] [--dimacs] [--verbose] [--glucose PATH]```
+```python3 sat.py <n> [k] [--no-board] [--dimacs] [--verbose] [--glucose PATH]```
 
 If k is not given, the script tries k = 0, 1, 2, ... until UNSAT. So it finds the max k for given n.
 
 ## Output
 
-Prints SAT or UNSAT, --board is only printed when SAT. If k is omitted, only the board for highest SAT k is printed.
+Prints SAT or UNSAT, board is only printed when SAT (unless --no-board). If k is omitted, only the board for highest SAT k is printed.
 
 --dimacs and --verbose flags print for every tried k when k is omitted.
 
@@ -39,9 +40,9 @@ The CNF is saved to clauses.cnf (if k is omitted, only CNF for highest k tried)
 - _: empty square
 
 ## Examples
-```python3 sat.py 5 --board --verbose```
+```python3 sat.py 5 --verbose```
 
-```python3 sat.py 4 3 --board --dimacs --glucose ~/glucose/simp/glucose```
+```python3 sat.py 4 3 --dimacs --glucose ~/glucose/simp/glucose```
 
 ## Decsion variables
 For every square $p \in \lbrace 0, \dots, n^2-1 \rbrace$ (squares are numbered row by row):
@@ -83,7 +84,7 @@ These are the CNF clauses for each rule in *constraints*.
 > If the result is SAT, we know that we found a model for the CNF with at least k sized armies. By removing queens (until size k), no clause can become false, as removing a queen, cannot increase the amount of attacked squares or create a shared square, so the satisfiability still holds. If the model found has more than k queen armies, we can just remove (any) queens from both armies so that the count is k.
 
 ## Instances
-1. Small, human verifiable SAT instance: ```python3 sat.py 4 2 --board```
+1. Small, human verifiable SAT instance: ```python3 sat.py 4 2```
    
 ```shell
 WW__
@@ -94,14 +95,14 @@ __B_
 SAT
 ```
 
-2. Small, human verifiable UNSAT instance: ```python3 sat.py 3 2 --board```
+2. Small, human verifiable UNSAT instance: ```python3 sat.py 3 2```
 
 ```shell
 
 UNSAT
 ```
 
-3. Non-trivial SAT instance: ```python3 sat.py 6 5 --board``` (CPU time: ~12 s)
+3. Non-trivial SAT instance: ```python3 sat.py 6 5``` (CPU time: ~12 s)
 
 ```shell
 WW__W_
@@ -114,7 +115,7 @@ __BB__
 SAT
 ```
 
-4. Non-trivial instance: ```python3 sat.py 6 --board``` (CPU time: ~9 min 45 s)
+4. Non-trivial instance: ```python3 sat.py 6``` (CPU time: ~9 min 45 s)
 
 ```shell
 SAT for k=0

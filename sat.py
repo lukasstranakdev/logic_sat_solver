@@ -8,7 +8,7 @@ parser.add_argument("n", type=int)
 parser.add_argument("k", type=int, nargs="?")   #k is optional
 parser.add_argument("--dimacs", action="store_true")
 parser.add_argument("--verbose", action="store_true")
-parser.add_argument("--board", action="store_true")
+parser.add_argument("--no-board", dest="board", action="store_false", default=True)
 parser.add_argument("--glucose", default="./glucose")
 args = parser.parse_args()
 
