@@ -9,6 +9,7 @@ parser.add_argument("k", type=int, nargs="?")   #k is optional
 parser.add_argument("--dimacs", action="store_true")
 parser.add_argument("--verbose", action="store_true")
 parser.add_argument("--board", action="store_true")
+parser.add_argument("--glucose", default="./glucose")
 args = parser.parse_args()
 
 n = args.n
@@ -55,7 +56,7 @@ def solve_k(k):
             print(f.read())
 
     #run glucose folder on the file
-    sat = subprocess.run(f"./glucose -model -verb={int(args.verbose)} clauses.cnf", shell=True, capture_output=True, text=True)
+    sat = subprocess.run(f'"{args.glucose}"" -model -verb={int(args.verbose)} clauses.cnf', shell=True, capture_output=True, text=True)
 
     #print statistics
     if args.verbose: print(sat.stdout)
